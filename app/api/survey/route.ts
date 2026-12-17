@@ -30,7 +30,24 @@ export async function POST(request: Request) {
       return badRequest("Invalid request.");
     }
 
-    const { overall_experience, reasons = [], next_step, comments = "" } = body;
+    const {
+      name,
+      phone,
+      overall_experience,
+      reasons = [],
+      next_step,
+      comments = "",
+    } = body;
+
+    // Name validation
+    if (typeof name !== "string" || !name.trim()) {
+      return badRequest("Please enter your name.");
+    }
+
+    // Phone validation
+    if (typeof phone !== "string" || !phone.trim()) {
+      return badRequest("Please enter your phone number.");
+    }
 
     // Rating validation
     const rating = RATINGS.find((r) => r.value === overall_experience)?.value;
@@ -68,6 +85,8 @@ export async function POST(request: Request) {
 
     const sheetPayload = {
       project: PROJECT_NAME,
+      name: name.trim(),
+      phone: phone.trim(),
       overall_experience: rating,
       reasons: reasons.join(", "),
       next_step,
@@ -97,7 +116,10 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json(
-      { success: true, message: "Your feedback has been submitted successfully." },
+      {
+        success: true,
+        message: "Your feedback has been submitted successfully.",
+      },
       { status: 200 }
     );
   } catch (error) {

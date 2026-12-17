@@ -25,7 +25,8 @@ export default function FeedbackForm() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
-
+const [name, setName] = useState("");
+const [phone, setPhone] = useState("");
   const branch = rating ? getBranch(rating) : null;
 
   function selectRating(value: Rating) {
@@ -43,36 +44,41 @@ export default function FeedbackForm() {
     });
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!rating || !nextStep || submitting) return;
+async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
 
-    const payload: SurveyPayload = {
-      project: PROJECT_NAME,
-      overall_experience: rating,
-      reasons,
-      next_step: nextStep,
-      comments: comments.trim(),
-      submitted_at: new Date().toISOString(),
-    };
+  if (!rating || !nextStep || !name.trim() || !phone.trim() || submitting) return;
 
-    setSubmitting(true);
-    setError("");
-    try {
-      const res = await fetch("/api/survey", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) throw new Error("Request failed");
-      setSubmitted(true);
-    } catch {
-      setError("Your feedback was not sent. Please try again or contact our team.");
-    } finally {
-      setSubmitting(false);
-    }
+  const payload: SurveyPayload = {
+    project: PROJECT_NAME,
+    name: name.trim(),
+    phone: phone.trim(),
+    overall_experience: rating,
+    reasons,
+    next_step: nextStep,
+    comments: comments.trim(),
+    submitted_at: new Date().toISOString(),
+  };
+
+  setSubmitting(true);
+  setError("");
+
+  try {
+    const res = await fetch("/api/survey", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+
+    if (!res.ok) throw new Error("Request failed");
+
+    setSubmitted(true);
+  } catch {
+    setError("Your feedback was not sent. Please try again or contact our team.");
+  } finally {
+    setSubmitting(false);
   }
-
+}
   function reset() {
     selectRating("Excellent");
     setRating("");
@@ -128,6 +134,61 @@ export default function FeedbackForm() {
               </p>
 
               <form onSubmit={handleSubmit} noValidate>
+              <div className="mb-6.5 grid gap-4 min-[441px]:grid-cols-2">
+  <div>
+    <label
+      htmlFor="name"
+      className="mb-1.75 block font-semibold"
+    >
+      Name <span className="text-[#a94409]">*</span>
+    </label>
+
+ <input
+  id="name"
+  name="name"
+  type="text"
+  value={name}
+  onChange={(e) => {
+    const value = e.target.value.replace(/[^a-zA-Z\s]/g, "");
+    setName(value);
+  }}
+  required
+  autoComplete="name"
+  placeholder="Enter your name"
+  maxLength={50}
+  pattern="[A-Za-z\s]+"
+  className="block w-full rounded-[11px] border border-[#cfcfcf] p-3.25 focus:outline focus:outline-[#ffccad]"
+/>
+  </div>
+
+  <div>
+    <label
+      htmlFor="phone"
+      className="mb-1.75 block font-semibold"
+    >
+      Phone number <span className="text-[#a94409]">*</span>
+    </label>
+
+   <input
+  id="phone"
+  name="phone"
+  type="tel"
+  value={phone}
+  onChange={(e) => {
+    const value = e.target.value.replace(/\D/g, "").slice(0, 10);
+    setPhone(value);
+  }}
+  required
+  autoComplete="tel"
+  inputMode="numeric"
+  maxLength={10}
+  minLength={10}
+  pattern="[0-9]{10}"
+  placeholder="Enter 10-digit phone number"
+  className="block w-full rounded-[11px] border border-[#cfcfcf] p-3.25 focus:outline focus:outline-[#ffccad]"
+/>
+  </div>
+</div>
                 <fieldset>
                   <legend className="mb-3.5 text-lg font-bold leading-snug">
                     Based on your recent visit to Uptown by Novascape, how would you rate your overall experience?

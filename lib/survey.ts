@@ -99,11 +99,13 @@ export function getBranch(rating: Rating) {
   return BRANCHES.negative;
 }
 
-export interface SurveyPayload {
+export type SurveyPayload = {
   project: string;
+  name: string;
+  phone: string;
   overall_experience: Rating;
   reasons: string[];
   next_step: string;
   comments: string;
   submitted_at: string;
-}
+};
