@@ -147,9 +147,9 @@ export default function FeedbackForm() {
       setSubmitting(false);
     }
   }
-function reset() {
-  window.location.reload();
-}
+  function reset() {
+    window.location.reload();
+  }
 
   return (
     <div className="min-h-screen bg-[#f8f7f4] text-base leading-normal text-[#171717]">

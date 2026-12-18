@@ -20,7 +20,7 @@ export async function POST(request: Request) {
 
       return NextResponse.json(
         { message: "Server configuration error." },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -111,7 +111,7 @@ export async function POST(request: Request) {
     if (!sheetResponse.ok || !sheetResult.includes('"success":true')) {
       return NextResponse.json(
         { message: "Unable to save your feedback. Please try again." },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -120,14 +120,14 @@ export async function POST(request: Request) {
         success: true,
         message: "Your feedback has been submitted successfully.",
       },
-      { status: 200 }
+      { status: 200 },
     );
   } catch (error) {
     console.error("Survey API Error:", error);
 
     return NextResponse.json(
       { message: "Something went wrong. Please try again." },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

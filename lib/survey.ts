@@ -8,7 +8,10 @@ export const RATINGS = [
   { value: "Fair", className: "bg-[#f4d778] text-[#47370f]" },
   { value: "Poor", className: "bg-[#eaa184] text-[#492014]" },
   { value: "Unacceptable", className: "bg-[#b4443b] text-white" },
-  { value: "I did not complete my site visit", className: "bg-[#e6e6e6] text-[#202020]" },
+  {
+    value: "I did not complete my site visit",
+    className: "bg-[#e6e6e6] text-[#202020]",
+  },
 ] as const;
 
 export type Rating = (typeof RATINGS)[number]["value"];
@@ -30,7 +33,8 @@ const OTHER_NEXT = [
 
 const BRANCHES = {
   positive: {
-    message: "Thank you! We are glad you had a positive experience at Uptown by Novascape.",
+    message:
+      "Thank you! We are glad you had a positive experience at Uptown by Novascape.",
     title: "What impressed you the most?",
     nextTitle: "How can our team assist you?",
     reasons: [
@@ -44,7 +48,8 @@ const BRANCHES = {
     nextSteps: POSITIVE_NEXT,
   },
   fair: {
-    message: "Thank you for sharing your experience. What could we make better?",
+    message:
+      "Thank you for sharing your experience. What could we make better?",
     title: "Where can we improve?",
     nextTitle: "How can our team assist you next?",
     reasons: [
@@ -58,7 +63,8 @@ const BRANCHES = {
     nextSteps: OTHER_NEXT,
   },
   negative: {
-    message: "We are sorry that your experience did not meet expectations. Your feedback will help us improve.",
+    message:
+      "We are sorry that your experience did not meet expectations. Your feedback will help us improve.",
     title: "What went wrong?",
     nextTitle: "How can our team assist you next?",
     reasons: [
@@ -75,7 +81,8 @@ const BRANCHES = {
     nextSteps: OTHER_NEXT,
   },
   novisit: {
-    message: "We are sorry your visit could not be completed. Please tell us what happened.",
+    message:
+      "We are sorry your visit could not be completed. Please tell us what happened.",
     title: "What prevented you from completing the visit?",
     nextTitle: "How can our team assist you next?",
     reasons: [
